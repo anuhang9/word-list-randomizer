@@ -1,49 +1,31 @@
 import { Button } from "@/components/ui/button";
-import { Bookmark, Shuffle } from "lucide-react";
-import { useState } from "react";
+import { Bookmark, Shuffle, X } from "lucide-react"; 
 
-export const HomePage = () => {
+interface HomePageProps {
+  handleRandomize: ()=>void,
+  handleSave: ()=>void,
+  handleSaveFinal: ()=>void,
+  handlCloseSaveInput: ()=>void,
+  handleKeyDown: (evt: React.KeyboardEvent<HTMLInputElement>)=>void,
+  textAreaValue: string,
+  wordArr: string[],
+  setTextareaValue: React.Dispatch<React.SetStateAction<string>>,
+  setSaveNameValue: React.Dispatch<React.SetStateAction<string>>,
+  isClose: boolean,
+  saveNameValue: string,
+}
 
-  const [textAreaValue, setTextareaValue] = useState("");
-  const [wordArr, setWordArr] = useState<string[]>([]);
-
-  const handleKeyDown = (evt: React.KeyboardEvent<HTMLInputElement>) => {
-    if (evt.key === "Enter") {
-      if (!textAreaValue) return;
-      if (wordArr.includes(textAreaValue)) return;
-      setWordArr((preValue) => [...preValue, textAreaValue]);
-      setTextareaValue("");
-    }
-  };
-
-//Fisher–Yates shuffle (most common algorithm)
-  const shuffleArray = (arr: string[]): string[] => {
-    const copy = [...arr]; // copy so we don't mutate state directly
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-  };
-
-  const handleRandomize = () => {
-    setWordArr((prev) => shuffleArray(prev));
-  };
-
-  const handleSave =()=>{
-    if(!textAreaValue) return;
-    
-  }
+export const HomePage = ({handleRandomize, handleSave, handlCloseSaveInput, handleKeyDown, textAreaValue, wordArr, setTextareaValue, isClose, saveNameValue, handleSaveFinal, setSaveNameValue}: HomePageProps) => {
 
   return (
-    <div>
+    <div className="overflow-hidden">
       <div className="flex flex-col justify-center">
         <h2 className="text-2xl font-semibold p-1 my-2">
           Enter the word for randomize.
         </h2>
         <input
           type="text"
-          className="border-2 border-black resize-none p-2 focus:outline-1 focus:outline-black rounded-xs min-w-80"
+          className="border-2 border-black resize-none p-2 focus:outline-1 focus:outline-black rounded-md min-w-80"
           placeholder="write your word for randomize . . ."
           onKeyDown={handleKeyDown}
           onChange={(evt) => setTextareaValue(evt.target.value)}
@@ -75,6 +57,14 @@ export const HomePage = () => {
       {
         // list of random word
       }
+      <div className={`absolute top-0 left-0 h-screen w-screen overflow-hidden bg-gray-800/80 flex items-center justify-center backdrop-blur-xl ${isClose? "flex": "hidden"}`}>
+      <div className="bg-white rounded-md p-3 m-3 w-96 h52 flex items-center justify-center flex-col">
+      <button className="relative -top-2 cursor-pointer left-44" onClick={handlCloseSaveInput}><X/></button>
+      <h2 className="font-bold">Enter the Name</h2>
+        <input type="text" className="border border-black resize-none p-2 focus:outline-1 focus:outline-black rounded-md min-w-80 m-4" maxLength={7} value={saveNameValue} onChange={(evt)=>(setSaveNameValue(evt.target.value))} placeholder="Write name for save . . ."/>
+        <Button className="m-3 w-32 cursor-pointer" onClick={handleSaveFinal}>Save</Button>
+      </div>
+      </div>
     </div>
   );
 };

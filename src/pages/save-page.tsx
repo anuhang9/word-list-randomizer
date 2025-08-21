@@ -1,17 +1,55 @@
-import { DeleteIcon, Recycle, RecycleIcon, Shuffle } from "lucide-react"
+import type { SaveItem } from "@/App";
+import { DeleteIcon, Shuffle } from "lucide-react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
-export const SavePage =()=>{
-    return(
-        <div className="flex flex-col">
-            <span className="border border-gray-400 p-2 m-2 w-96 text-left rounded-md font-semibold cursor-pointer hover:bg-gray-100"><button>note 1</button><button className="relative left-60 top-0.5 cursor-pointer border hover:bg-gray-200 p-1 rounded-sm  mx-2"><DeleteIcon size={20}/></button><button className="relative left-60 top-0.5 cursor-pointer border hover:bg-gray-200 p-1 rounded-sm mx-2"><Shuffle size={20}/></button></span>
-            {
-                <div className="flex">
-                  <p className="mx-5">
-                    <span className="font-bold">1. </span>
-                    <span className="text-gray-800">value</span>
-                  </p>
-                </div>
-            }
-        </div>
-    )
+interface SavePageProps {
+  saveList: SaveItem[];
 }
+
+export const SavePage = ({ saveList }: SavePageProps) => {
+  return (
+    <>
+      {saveList.map((value, index) => {
+        return (
+          <div className="flex flex-col" key={index}>
+            <Accordion
+              type="single"
+              collapsible
+              className="w-full"
+              defaultValue="item-1"
+            >
+              <AccordionItem value="item-1">
+                <AccordionTrigger className="cursor-pointer text-2xl">
+                  <span className="font-bold">{index + 1}.</span>
+                  {value.saveNameValue}
+                  <div>
+                    <button className="cursor-pointer mx-2">
+                      <DeleteIcon size={20} />
+                    </button>
+                    <button className="cursor-pointer mx-2">
+                      <Shuffle size={20} />
+                    </button>
+                  </div>
+                </AccordionTrigger>
+                {value.value.map((val, ind) => {
+                  return (
+                    <div key={ind}>
+                      <AccordionContent className="flex flex-col gap-4 text-balance">
+                        <p>{val}</p>
+                      </AccordionContent>
+                    </div>
+                  );
+                })}
+              </AccordionItem>
+            </Accordion>
+          </div>
+        );
+      })}
+    </>
+  );
+};
