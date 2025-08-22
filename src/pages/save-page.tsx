@@ -9,12 +9,14 @@ import {
 
 interface SavePageProps {
   saveList: SaveItem[];
+  handleDeleteSaveItem: (index: number)=>void,
+  handleShuffleSaveItem: (index: number)=>void,
 }
 
-export const SavePage = ({ saveList }: SavePageProps) => {
+export const SavePage = ({ saveList, handleDeleteSaveItem, handleShuffleSaveItem }: SavePageProps) => {
   return (
-    <>
-      {saveList.map((value, index) => {
+    <>{saveList.length < 1 ? <> <p className="font-bold text-2xl">Empty list</p> <p className="text-gray-500 my-3">add some your list form home page</p></>:
+      saveList.map((value, index) => {
         return (
           <div className="flex flex-col" key={index}>
             <Accordion
@@ -24,18 +26,21 @@ export const SavePage = ({ saveList }: SavePageProps) => {
               defaultValue="item-1"
             >
               <AccordionItem value="item-1">
+                <div className="flex items-center">
+
                 <AccordionTrigger className="cursor-pointer text-2xl">
                   <span className="font-bold">{index + 1}.</span>
                   {value.saveNameValue}
-                  <div>
-                    <button className="cursor-pointer mx-2">
+                </AccordionTrigger>
+                  <div className="mt-3">
+                    <button className="cursor-pointer mx-2" onClick={()=>handleDeleteSaveItem(index)}>
                       <DeleteIcon size={20} />
                     </button>
-                    <button className="cursor-pointer mx-2">
+                    <button className="cursor-pointer mx-2" onClick={()=>handleShuffleSaveItem(index)}>
                       <Shuffle size={20} />
                     </button>
                   </div>
-                </AccordionTrigger>
+                </div>
                 {value.value.map((val, ind) => {
                   return (
                     <div key={ind}>
