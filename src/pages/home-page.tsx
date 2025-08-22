@@ -1,9 +1,10 @@
 import { Button } from "@/components/ui/button";
-import { Bookmark, Shuffle, X } from "lucide-react"; 
+import { Bookmark, RotateCcw, Shuffle, X } from "lucide-react"; 
 
 interface HomePageProps {
   handleRandomize: ()=>void,
   handleSave: ()=>void,
+  handleReset: ()=>void,
   handleSaveFinal: ()=>void,
   handlCloseSaveInput: ()=>void,
   handleKeyDown: (evt: React.KeyboardEvent<HTMLInputElement>)=>void,
@@ -15,7 +16,7 @@ interface HomePageProps {
   saveNameValue: string,
 }
 
-export const HomePage = ({handleRandomize, handleSave, handlCloseSaveInput, handleKeyDown, textAreaValue, wordArr, setTextareaValue, isClose, saveNameValue, handleSaveFinal, setSaveNameValue}: HomePageProps) => {
+export const HomePage = ({handleRandomize, handleSave, handlCloseSaveInput, handleKeyDown, textAreaValue, wordArr, setTextareaValue, isClose, saveNameValue, handleSaveFinal, setSaveNameValue, handleReset}: HomePageProps) => {
 
   return (
     <div className="overflow-hidden">
@@ -46,11 +47,14 @@ export const HomePage = ({handleRandomize, handleSave, handlCloseSaveInput, hand
           </div>
         </div>
         <div>
-          <Button className="m-2 w-32 cursor-pointer" onClick={handleRandomize}>
+          <Button disabled={wordArr.length<2} className="m-2 w-32 cursor-pointer" onClick={handleRandomize}>
             <Shuffle /> Randomize
           </Button>
-          <Button className="m-2 w-32 cursor-pointer" onClick={handleSave}>
+          <Button disabled={wordArr.length<2} className="m-2 w-32 cursor-pointer" onClick={handleSave}>
             <Bookmark /> Save
+          </Button>
+          <Button disabled={wordArr.length<2} className="m-2 w-32 cursor-pointer" onClick={handleReset}>
+            <RotateCcw/> Reset
           </Button>
         </div>
       </div>
@@ -62,7 +66,7 @@ export const HomePage = ({handleRandomize, handleSave, handlCloseSaveInput, hand
       <button className="relative -top-2 cursor-pointer left-44" onClick={handlCloseSaveInput}><X/></button>
       <h2 className="font-bold">Enter the Name</h2>
         <input type="text" className="border border-black resize-none p-2 focus:outline-1 focus:outline-black rounded-md min-w-80 m-4" maxLength={7} value={saveNameValue} onChange={(evt)=>(setSaveNameValue(evt.target.value))} placeholder="Write name for save . . ."/>
-        <Button className="m-3 w-32 cursor-pointer" onClick={handleSaveFinal}>Save</Button>
+        <Button className="m-3 w-32 cursor-pointer" onClick={handleSaveFinal} disabled={saveNameValue.length<1}>Save</Button>
       </div>
       </div>
     </div>
